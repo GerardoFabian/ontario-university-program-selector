@@ -1,2 +1,2 @@
 # ontario-university-program-selector
-A shiny app for the prospective undergraduate student in Ontario wants to know which university / programs best align with their priorities regarding graduate earnings, employment prospects and tuition costs so they can make an informed decision about where to apply
+A shiny app for the prospective undergraduate student in Ontario wants to know which university / programs best align with their priorities regarding graduate earnings, employment prospects and tuition costs so they can make an informed decision about where to apply.
