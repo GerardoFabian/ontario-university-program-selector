@@ -64,7 +64,3 @@ Thumbs.db
 
 # Temporary Excel files
 ~$*.xlsx
-
-# Restricted EduRank data
-data/raw/edurank_ontario.html
-data/processed/ontario_universities_clean.csv
