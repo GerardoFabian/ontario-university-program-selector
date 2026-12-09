@@ -53,3 +53,18 @@ rsconnect/
 src/*.o
 src/*.so
 src/*.dll
+
+# Local R package library
+renv/library/
+renv/staging/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Temporary Excel files
+~$*.xlsx
+
+# Restricted EduRank data
+data/raw/edurank_ontario.html
+data/processed/ontario_universities_clean.csv
