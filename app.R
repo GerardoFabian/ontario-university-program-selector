@@ -267,6 +267,7 @@ padded_range <- function(values, fraction = 0.08, minimum_padding = 1) {
 # 5. Launch the application
 # ------------------------------------------------------------
 
-source("ui.R", local = TRUE)
-source("server.R", local = TRUE)
+source("app_ui.R", local = TRUE)
+source("app_server.R", local = TRUE)
+
 shinyApp(ui = ui, server = server)
