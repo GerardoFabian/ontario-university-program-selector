@@ -91,7 +91,7 @@ dir.create(
 # Years selected for the combined dataset.
 
 selected_graduation_year <- 2014L
-selected_academic_year <- 2025L
+selected_academic_year <- 2026L
 
 
 # ------------------------------------------------------------
@@ -331,11 +331,13 @@ tuition_raw <- read_csv(
 # with 2020-2021 and ending with 2025-2026.
 #
 # Academic years are represented by their starting year.
-# For example, 2025 represents the 2025-2026 academic year.
+# The dataset covers 2022-2023 through 2026-2027.
+
+stopifnot(ncol(tuition_raw) == 6)
 
 names(tuition_raw) <- c(
   "field_of_study",
-  paste0("tuition_", 2020:2025)
+  paste0("tuition_", 2022:2026)
 )
 
 # Standardize field names and convert tuition fees to numbers.
