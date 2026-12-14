@@ -13,6 +13,22 @@
 # https://edurank.org/geo/ontario/
 # ============================================================
 
+# Important data limitations:
+# Employment rates represent historical university-level
+# graduate outcomes rather than program-specific outcomes.
+#
+# EduRank rankings reflect research performance,
+# non-academic prominence, and alumni influence.
+# They do not directly measure undergraduate teaching quality.
+#
+# Acceptance rates may be estimated and should not be
+# interpreted as an individual applicant's admission probability.
+#
+# Enrollment figures may refer to different reporting years
+# and may include both undergraduate and graduate students.
+#
+# Employment and ranking data come from different years.
+
 
 # ------------------------------------------------------------
 # 1. Load packages
@@ -29,11 +45,43 @@ library(rvest)
 # 2. Define file paths
 # ------------------------------------------------------------
 
-excel_path <- "ontario_university_graduate_survey_en.xlsx"
+raw_data_dir <- "data/raw"
+processed_data_dir <- "data/processed"
 
-ranking_path <- "edurank_ontario.html"
+excel_path <- file.path(
+  raw_data_dir,
+  "ontario_university_graduate_survey_en.xlsx"
+)
 
-output_path <- "ontario_universities_clean.csv"
+ranking_path <- file.path(
+  raw_data_dir,
+  "edurank_ontario.html"
+)
+
+output_path <- file.path(
+  processed_data_dir,
+  "ontario_universities_clean.csv"
+)
+
+province_output_path <- file.path(
+  processed_data_dir,
+  "ontario_employment_benchmark.csv"
+)
+
+# Create the processed data directory if it does not exist.
+
+dir.create(
+  processed_data_dir,
+  recursive = TRUE,
+  showWarnings = FALSE
+)
+
+# Confirm that the original datasets are available.
+
+stopifnot(
+  file.exists(excel_path),
+  file.exists(ranking_path)
+)
 
 
 # ------------------------------------------------------------
@@ -94,6 +142,29 @@ employment_data <- employment_raw |>
 
 print(employment_data, n = Inf)
 
+# Read the provincial employment rates separately.
+# The province is a reference category, not a university.
+
+province_employment_raw <- read_excel(
+  path = excel_path,
+  sheet = "Summary (2010-2020)",
+  range = "A29:L51",
+  col_types = "text",
+  na = c("", "x", "X", "-", "--", "---")
+)
+
+province_employment <- province_employment_raw |>
+  filter(str_squish(Institution) == "Province") |>
+  transmute(
+    province = "Ontario",
+    employment_rate_2019 = clean_percentage(`2019`),
+    employment_rate_2020 = clean_percentage(`2020`)
+  )
+
+stopifnot(nrow(province_employment) == 1)
+
+print(province_employment)
+
 
 # ------------------------------------------------------------
 # 5. Standardize university names
@@ -134,7 +205,11 @@ university_lookup <- tribble(
 # Replace abbreviated names with standardized names.
 
 employment_data <- employment_data |>
-  left_join(university_lookup, by = "institution") |>
+  left_join(
+    university_lookup,
+    by = "institution",
+    relationship = "one-to-one"
+  ) |>
   select(
     university,
     employment_rate_2019,
@@ -348,16 +423,25 @@ if (nrow(unmatched_universities) > 0) {
 # 10. Join employment and ranking data
 # ------------------------------------------------------------
 
-# Use a left join to preserve the original 21 universities
-# from the employment dataset.
-#
-# Additional universities listed on EduRank are excluded.
+# Preserve the universities covered by the employment survey.
+# Match each university to its ranking information.
 
 university_data <- employment_data |>
   left_join(
     ranking_data,
     by = "university",
     relationship = "one-to-one"
+  ) |>
+  select(
+    university,
+    ontario_rank,
+    canada_rank,
+    north_america_rank,
+    ranking_year,
+    acceptance_rate,
+    enrollment,
+    employment_rate_2019,
+    employment_rate_2020
   ) |>
   arrange(university)
 
@@ -374,6 +458,37 @@ stopifnot(
   !anyNA(university_data$ontario_rank),
   !anyNA(university_data$canada_rank),
   !anyNA(university_data$north_america_rank)
+)
+
+# Validate employment and acceptance rates.
+# All rates should be proportions between 0 and 1.
+# Missing values are allowed.
+
+rate_columns <- university_data |>
+  select(
+    employment_rate_2019,
+    employment_rate_2020,
+    acceptance_rate
+  )
+
+stopifnot(
+  all(
+    map_lgl(
+      rate_columns,
+      ~ all(is.na(.x) | between(.x, 0, 1))
+    )
+  )
+)
+
+# Enrollment and ranking values should be positive.
+# Missing enrollment values are allowed.
+
+stopifnot(
+  all(is.na(university_data$enrollment) |
+        university_data$enrollment > 0),
+  all(university_data$ontario_rank > 0),
+  all(university_data$canada_rank > 0),
+  all(university_data$north_america_rank > 0)
 )
 
 
@@ -399,16 +514,24 @@ print(missing_summary, n = Inf)
 
 glimpse(university_data)
 
-View(university_data)
+# View(university_data)
 
 
 # ------------------------------------------------------------
 # 12. Export the clean dataset
 # ------------------------------------------------------------
 
+# clean_university_data
 write_csv(
   university_data,
   output_path,
+  na = ""
+)
+
+# ontario_employment_benchmark
+write_csv(
+  province_employment,
+  province_output_path,
   na = ""
 )
 

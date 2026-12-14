@@ -1,0 +1,52 @@
+﻿"Canadian undergraduate tuition fees by field of study (current dollars) c 1 2 3 4 5 6 7"
+"Frequency: Annual"
+"Table: 37-10-0003-01 (formerly CANSIM 477-0021)"
+"Release date: 2026-09-16"
+"Geography: Canada, Province or territory"
+""
+""
+
+"Geography","Ontario",,,,
+"Field of study","2022 / 2023","2023 / 2024","2024 / 2025","2025 / 2026","2026 / 2027"
+,"Current dollars",,,,
+"Total, field of study","7,995","8,271","8,704","8,986","9,306"
+"Education","6,334","6,460","6,669","6,835","7,053"
+"Visual and performing arts, and communications technologies","6,651","6,781","6,930","6,985","7,199"
+"Humanities","6,194","6,340","6,474","6,626","6,850"
+"Social and behavioural sciences, and legal studies","6,241","6,381","6,548","6,715","6,939"
+"Law","19,726","20,445","21,401","22,109","22,781"
+"Business, management and public administration","9,694","10,165","10,757","11,356","11,819"
+"Physical and life sciences and technologies","6,218","6,386","6,558","6,723","6,948"
+"Mathematics, computer and information sciences","7,957","8,362","8,590","8,816","9,109"
+"Engineering","11,679","12,118","12,537","13,007","13,560"
+"Architecture","8,212","8,456","8,683","8,917","9,260"
+"Agriculture, natural resources and conservation","6,272","6,788","7,070","7,303","7,565"
+"Dentistry","36,764","38,040","39,008","38,596","39,992"
+"Medicine","24,187","25,100","25,621","26,056","26,776"
+"Nursing","6,397","6,500","6,633","6,766","6,960"
+"Pharmacy","17,918","18,312","17,613","18,122","18,762"
+"Veterinary medicine","9,244","9,937","10,683","11,484","12,345"
+"Optometry","14,820","15,179","15,556","16,402","16,961"
+"Other health, parks, recreation and fitness","6,633","6,830","7,073","7,272","7,505"
+"Personal, protective and transportation services","6,381","6,513","6,711","6,806","7,029"
+
+
+"Table Corrections:"
+Date,Note
+"2020-10-21","On October 21, 2020, the Tuition and Living Accommodation Costs survey data have been corrected for the reference years 2019/2020 and 2020/2021 due to an error that occurred during data processing that impacted one Alberta college. This error impacts the average tuition fees for Alberta and Canada for Canadian and international undergraduate students. Two fields of study were impacted – Visual and performing arts, and communications technologies and Other health, parks, recreation and fitness."
+
+
+
+Footnotes:
+1,"Data for 2026/2027 are preliminary."
+2,"The national and provincial tuition fee averages are weighted with the latest enrolment data (2023/2024 Postsecondary Student Information System). If the number of enrolments is unknown for a given program, that program is excluded from the averages. The same enrolment data are used for the weighting of both years, 2025/2026 and 2026/2027, thereby permitting the comparison of changes in the tuition fees only."
+3,"As the distribution of enrolment varies from period to period, caution must be exercised when making long-term historical comparisons."
+4,"For Quebec (since 1998/1999), Nova Scotia (since 2007/2008), and Newfoundland and Labrador (since 2018/2019), the weighted averages take into account the different fees paid by "in province" and "out of province" Canadian students."
+5,"It is important to note that tuition fee increases are generally regulated by provincial policies. However, some programs may be exempted from these policies resulting in possible increases that exceed provincial limits."
+6,"Data in this release do not take into account financial assistance or tax rebates provided to students. "
+7,"The fields of study are adapted from the 2021 Classification of Instructional Programs (CIP), Statistics Canada's standard for the classification of instructional programs."
+
+
+
+"How to cite: Statistics Canada. Table 37-10-0003-01  Canadian undergraduate tuition fees by field of study (current dollars)"
+https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3710000301

@@ -1,0 +1,21 @@
+field_of_study,earnings_field,in_scope,notes
+All fields of study,All fields of study,TRUE,Overall benchmark across all fields
+Education,Education,TRUE,Direct match
+"Visual and performing arts, and communications technologies","Visual and performing arts, and communications technologies",TRUE,Direct match
+Humanities,Humanities,TRUE,Direct match
+"Social and behavioural sciences, and legal studies",Social and behavioural sciences and law,TRUE,Corresponding broad field with different source names
+"Business, management and public administration","Business, management and public administration",TRUE,Direct match
+Physical and life sciences and technologies,Physical and life sciences and technologies,TRUE,Direct match
+"Mathematics, computer and information sciences","Mathematics, computer and information sciences",TRUE,Direct match
+Engineering,"Architecture, engineering, and related trades",TRUE,Earnings represent a broader field
+Architecture,"Architecture, engineering, and related trades",TRUE,Shares earnings category with Engineering
+"Agriculture, natural resources and conservation","Agriculture, natural resources and conservation",TRUE,Direct match
+Nursing,Health and related fields,TRUE,Earnings represent a broader health category
+"Other health, parks, recreation and fitness",Health and related fields,TRUE,Shares earnings category with Nursing
+"Personal, protective and transportation services","Personal, protective and transportation services",TRUE,Direct match
+Law,,FALSE,No separate matching earnings category
+Dentistry,,FALSE,No separate matching earnings category
+Medicine,,FALSE,No separate matching earnings category
+Pharmacy,,FALSE,No separate matching earnings category
+Veterinary medicine,,FALSE,No separate matching earnings category
+Optometry,,FALSE,No separate matching earnings category
