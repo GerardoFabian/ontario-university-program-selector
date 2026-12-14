@@ -44,16 +44,6 @@ server <- function(input, output, session) {
     updateSliderInput(session, "field_priority", value = 50)
   })
 
-  output$field_summary <- renderText({
-    data <- visible_fields()
-    plotted <- sum(!is.na(data$annual_tuition) & !is.na(data$selected_income))
-    benchmark <- field_benchmark[[income_columns[[input$field_horizon]]]]
-    paste0(nrow(data), " of ", nrow(fields), " fields shown · ",
-           plotted, " with both chart measures · Ontario earnings benchmark (",
-           input$field_horizon, " years): ",
-           money_label(benchmark), ".")
-  })
-
   # ------------------------------------------------------------
   # 2. Fields of study: chart, table and selected details
   # ------------------------------------------------------------
@@ -95,7 +85,7 @@ server <- function(input, output, session) {
                           line = list(color = "#64748B", dash = "dash", width = 1.5)))
       annotations <- list(list(x = 1, xref = "paper", xanchor = "right",
                                y = benchmark, yref = "y", yanchor = "bottom",
-                               text = paste("Ontario benchmark", money_label(benchmark)),
+                               text = paste("Overall earnings in Ontario:", money_label(benchmark)),
                                showarrow = FALSE, font = list(size = 11, color = "#43596A"),
                                bgcolor = "rgba(255,255,255,0.85)"))
     }
@@ -162,9 +152,9 @@ server <- function(input, output, session) {
   # ------------------------------------------------------------
 
   university_scores <- reactive({
-    req(input$university_year, input$university_rank_scope,
+    req("2020", input$university_rank_scope,
         !is.null(input$university_priority))
-    employment_column <- employment_columns[[input$university_year]]
+    employment_column <- employment_columns[["2020"]]
     rank_column <- rank_columns[[input$university_rank_scope]]
     universities |>
       mutate(
@@ -185,20 +175,8 @@ server <- function(input, output, session) {
   })
 
   observeEvent(input$reset_universities, {
-    updateSelectInput(session, "university_year", selected = "2020")
     updateSelectInput(session, "university_rank_scope", selected = "Ontario")
     updateSliderInput(session, "university_priority", value = 50)
-  })
-
-  output$university_summary <- renderText({
-    data <- university_scores()
-    benchmark <- province_benchmark[[employment_columns[[input$university_year]]]]
-    available <- sum(!is.na(data$selected_employment))
-    above <- if (is.finite(benchmark)) sum(data$selected_employment > benchmark, na.rm = TRUE) else NA_integer_
-    paste0(available, " of ", nrow(data), " universities with employment data · Ontario benchmark: ",
-           percent_label(benchmark),
-           " · Ranking scope: ", input$university_rank_scope,
-           if (!is.na(above)) paste0(" · ", above, " above the benchmark.") else ".")
   })
 
   # ------------------------------------------------------------
@@ -210,8 +188,8 @@ server <- function(input, output, session) {
       filter(!is.na(selected_employment)) |>
       arrange(selected_employment, desc(university))
     validate(need(nrow(data) > 0,
-                  "Employment rates are unavailable for this year. Try the other year or see the table."))
-    benchmark <- province_benchmark[[employment_columns[[input$university_year]]]]
+                  "Employment rates are unavailable. See the table for more details."))
+    benchmark <- province_benchmark[[employment_columns[["2020"]]]]
     x_range <- padded_range(c(data$selected_employment, benchmark), minimum_padding = 0.01)
     x_range <- c(max(0, x_range[1]), min(1, x_range[2]))
     data <- data |>
@@ -237,7 +215,7 @@ server <- function(input, output, session) {
             marker = list(color = "#215B78", size = 10,
                           line = list(color = "white", width = 1))) |>
       plotly::layout(
-        xaxis = list(title = paste0("Graduate employment rate (", input$university_year, " data label)"),
+        xaxis = list(title = "Graduate employment rate (2020)",
                      tickformat = ".1%", range = x_range, zeroline = FALSE),
         yaxis = list(title = "", categoryorder = "array", categoryarray = data$university,
                      automargin = TRUE, tickfont = list(size = 11)),
@@ -285,7 +263,7 @@ server <- function(input, output, session) {
               paste(percent_label(c(data$employment_rate_2019, data$employment_rate_2020)), collapse = " / "))),
       p(paste("Rank (Ontario / Canada / North America):",
               paste(number_label(c(data$ontario_rank, data$canada_rank, data$north_america_rank)), collapse = " / "))),
-      note(paste("Ranking snapshot:", number_label(data$ranking_year), ". Rank 1 is highest."))
+      note(paste("Rank 1 is highest."))
     )
   })
 
@@ -364,14 +342,9 @@ server <- function(input, output, session) {
     data <- short_field_data()
     validate(need(nrow(data) > 0, "Choose fields in the sidebar or add them from Compare fields of study."))
     comparison_table(data, list(`Annual tuition` = "money", `Est. 4-year tuition` = "money",
-      `Earnings: 2 years` = "money", `Earnings: 5 years` = "money", `Earnings: 10 years` = "money"))
+      `Earnings: 2 years` = "money", `Earnings: 5 years` = "money", `Earnings: 10 years` = "money"),
+      scroll_height = "280px")
   }, server = FALSE)
-
-  output$short_university_context <- renderText({
-    req(input$university_year, input$university_rank_scope)
-    paste0("Employment: ", input$university_year, " data label · ",
-           input$university_rank_scope, " ranking (change in Compare universities).")
-  })
 
   short_university_data <- reactive({
     shortlisted_universities() |>
@@ -384,7 +357,8 @@ server <- function(input, output, session) {
     data <- short_university_data()
     validate(need(nrow(data) > 0, "Choose universities in the sidebar or add them from Compare universities."))
     comparison_table(data, list(`Employment rate` = "percent", Rank = "integer",
-      `Est. acceptance rate` = "percent", Enrollment = "integer"))
+      `Est. acceptance rate` = "percent", Enrollment = "integer"),
+      scroll_height = "280px")
   }, server = FALSE)
 
   # Downloads preserve the original numeric values and identify their scope.

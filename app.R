@@ -210,18 +210,48 @@ numeric_renderer <- function(kind) {
     "if(type==='display'||type==='filter'){return new Intl.NumberFormat('en-CA',",
     settings, ").format(Number(data));} return Number(data);}"))
 }
-comparison_table <- function(data, formats = list(), selectable = FALSE, page_length = 8) {
+comparison_table <- function(data, formats = list(), 
+                             selectable = FALSE, page_length = 8,
+                             scroll_height = NULL) {
+  
   definitions <- lapply(names(formats), function(column) {
-    list(targets = match(column, names(data)) - 1L,
-         render = numeric_renderer(formats[[column]]))
+    list(
+      targets = match(column, names(data)) - 1L,
+      render = numeric_renderer(formats[[column]])
+    )
   })
-  DT::datatable(data, rownames = FALSE, escape = TRUE,
+  
+  table_options <- list(
+    pageLength = page_length,
+    lengthChange = FALSE,
+    searching = TRUE,
+    ordering = TRUE,
+    order = list(),
+    autoWidth = FALSE,
+    scrollX = TRUE,
+    columnDefs = definitions,
+    language = list(
+      search = "Find:",
+      emptyTable = "No options to show"
+    )
+  )
+  
+  # Enable vertical scrolling when a maximum height is provided.
+  if (!is.null(scroll_height)) {
+    table_options$scrollY <- scroll_height
+    table_options$scrollCollapse <- TRUE
+    table_options$paging <- FALSE
+    table_options$info <- FALSE
+  }
+  
+  DT::datatable(
+    data,
+    rownames = FALSE,
+    escape = TRUE,
     selection = if (selectable) "single" else "none",
     class = "stripe hover compact",
-    options = list(pageLength = page_length, lengthChange = FALSE,
-                   searching = TRUE, ordering = TRUE, order = list(),
-                   autoWidth = FALSE, scrollX = TRUE, columnDefs = definitions,
-                   language = list(search = "Find:", emptyTable = "No options to show")))
+    options = table_options
+  )
 }
 
 # Fixed chart ranges provide a consistent frame when filters change.

@@ -22,7 +22,6 @@ You should now have a local copy of the entire project, including its folders, d
 | `app.R` | Main Shiny application. |
 | `ui.R` | Application layout and appearance. |
 | `server.R` | Application functionality and logic. |
-| `initial_prototype.R` | Early working version of our application. |
 | `README.md` | Project information and instructions. |
 | `DATA_SOURCES.md` | Dataset sources and usage information. |
 | `.gitignore` | Files that should not be uploaded to GitHub. |
