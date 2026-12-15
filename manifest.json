@@ -3897,7 +3897,13 @@
       "checksum": "8736e0cb597826a1aed0a92c5a2f7287"
     },
     "app.R": {
-      "checksum": "bbb670f1d0f32fdc78fda4d8a6e0d479"
+      "checksum": "953c02d8becea9e2800998919c12eb94"
+    },
+    "app_server.R": {
+      "checksum": "22ea19941e1d843043c3dc390bc9493c"
+    },
+    "app_ui.R": {
+      "checksum": "1c8e20514b50c12d13dd92d7dfecedbb"
     },
     "data/processed/.gitkeep": {
       "checksum": "d41d8cd98f00b204e9800998ecf8427e"
@@ -3938,11 +3944,8 @@
     "DATA_SOURCES.md": {
       "checksum": "06179f6c3e8f65183fb5bbde9f0ec249"
     },
-    "initial_prototype.R": {
-      "checksum": "6f5e90e9dfcbcfaaec595dd045806f4c"
-    },
     "README.md": {
-      "checksum": "a9e2ad224b489f046961875405a7fa2b"
+      "checksum": "ce94b86c3b8f8cfff59c55e891cdcfba"
     },
     "scripts/.gitkeep": {
       "checksum": "d41d8cd98f00b204e9800998ecf8427e"
@@ -3953,14 +3956,8 @@
     "scripts/02_clean_programs.R": {
       "checksum": "f3d028a6d9f203d165e6e67e71c949b6"
     },
-    "server.R": {
-      "checksum": "22ea19941e1d843043c3dc390bc9493c"
-    },
     "TEAM_GUIDE.md": {
       "checksum": "4f0a211b44799169c32bc70e5064dddd"
-    },
-    "ui.R": {
-      "checksum": "05a83660160dfd23c4b8af2d0cacf499"
     }
   },
   "users": null

@@ -131,7 +131,7 @@ universities_tab <- nav_panel(
     tags$div(class = "app-intro",
       h2("Explore universities in Ontario"),
       p("Compare universities in Ontario. Adjust the controls to see which universities match your priorities."),
-      note(paste0("Employment rates are from 2022–23 graduate class across Ontario."))
+      note(paste0("Employment rates are measured two years after graduation for Ontario's 2020 graduating cohort."))
     ),
     card(
       card_header("Compare universities and build your shortlist"),
