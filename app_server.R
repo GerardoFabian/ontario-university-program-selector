@@ -68,8 +68,7 @@ server <- function(input, output, session) {
         "<b>", escape_text(field_of_study), "</b>",
         "<br>Annual tuition: ", money_label(annual_tuition),
         "<br>Median earnings: ", money_label(selected_income),
-        "<br>Fit: ", score_label(fit_score),
-        "<br>", escape_text(earnings_note)
+        "<br>Fit: ", score_label(fit_score)
       ))
 
     chart <- plot_ly(data, x = ~annual_tuition, y = ~selected_income,
@@ -106,8 +105,7 @@ server <- function(input, output, session) {
   field_table_data <- reactive({
     visible_fields() |>
       transmute(`Field of study` = field_of_study, `Annual tuition` = annual_tuition,
-                `Median earnings` = selected_income, `Fit (0–100)` = fit_score,
-                `Earnings category` = earnings_note)
+                `Median earnings` = selected_income, `Fit (0–100)` = fit_score)
   })
 
   output$field_table <- renderDT({
@@ -143,7 +141,6 @@ server <- function(input, output, session) {
                                    data$median_employment_income_5yr,
                                    data$median_employment_income_10yr)), collapse = " / "))),
       p(paste("Graduate count for earnings category:", number_label(data$graduate_count))),
-      note(data$earnings_note, ". Counts may repeat across fields; do not add them. Four-year tuition is illustrative.")
     )
   })
 
@@ -334,8 +331,7 @@ server <- function(input, output, session) {
                 `Est. 4-year tuition` = estimated_four_year_tuition,
                 `Earnings: 2 years` = median_employment_income_2yr,
                 `Earnings: 5 years` = median_employment_income_5yr,
-                `Earnings: 10 years` = median_employment_income_10yr,
-                `Earnings category` = earnings_note)
+                `Earnings: 10 years` = median_employment_income_10yr)
   })
 
   output$short_field_table <- renderDT({
